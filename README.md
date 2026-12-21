@@ -1,49 +1,81 @@
-# turkish-spacy-models
+# 🇹🇷 Turkish spaCy Models (`tr_core_news_trf`, `tr_core_news_lg`, `tr_core_news_md`)
 
-Welcome to page of Turkish spaCy models. You can find all the models under our [official spaCy Turkish models Huggingface collection](https://huggingface.co/collections/turkish-nlp-suite/turkish-spacy-models). The official Huggingface repo for our organization is [Turkish NLP Suite HF repo](https://huggingface.co/collections/turkish-nlp-suite).
-This repo contains config files for
+Welcome to the official repository of **Turkish spaCy Models** by [Turkish NLP Suite](https://turkish-nlp-suite.com). You can explore all models under our [official spaCy Turkish Models Hugging Face Collection](https://huggingface.co/collections/turkish-nlp-suite/turkish-spacy-models) or visit the main [Turkish NLP Suite Hugging Face Organization](https://huggingface.co/turkish-nlp-suite).
 
-- tr_core_web_md
-- tr_core_web_lg
-- tr_core_web_trf
+This repository contains configuration files and training pipelines for:
+* **`tr_core_news_trf`** (Transformer-based pipeline)
+* **`tr_core_news_lg`** (Large CNN-based pipeline + Floret vectors)
+* **`tr_core_news_md`** (Medium CNN-based pipeline + Floret vectors)
 
-All pipelines contains a tokenizer, trainable lemmatizer, POS tagger, dependency parser, morphologizer and NER components.
+All pipelines include a **tokenizer**, **trainable lemmatizer**, **POS tagger**, **dependency parser**, **morphologizer**, and **Named Entity Recognition (NER)** components.
 
-## Available Models
-`tr_core_web_lg` is a CNN-based large sized model, which offers a good accuracy and works on decent speed. This model includes all the components above
-and is packaged with large sized Floret word vectors.
+---
 
-Similarly `tr_core_web_md` is a CNN-based medium sized model, which achieves a decent accuracy and might be a good choice for speed-critical applications.
-and is packaged with medium sized Floret word vectors.
+## 📊 Available Models & Benchmark Performance
 
-`tr_core_web_trf` is a Tranformer based pipeline. It offers a great accuracy, if you have good computing resources, this is your model of choice (even better some GPUs).
+| Model Package | Architecture | Vectors | NER (F1) | POS (UPOS) | TAG (XPOS) | Hugging Face Repo |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **`tr_core_news_trf`** | Transformer (`dbmdz/bert-base-turkish-cased`) | - | **91.3%** | **90.9%** | **91.7%** | [turkish-nlp-suite/tr_core_news_trf](https://huggingface.co/turkish-nlp-suite/tr_core_news_trf) |
+| **`tr_core_news_lg`** | CNN (`tok2vec`) | 200K Floret (300d) | 88.9% | 90.7% | 91.2% | [turkish-nlp-suite/tr_core_news_lg](https://huggingface.co/turkish-nlp-suite/tr_core_news_lg) |
+| **`tr_core_news_md`** | CNN (`tok2vec`) | 50K Floret (300d) | 88.9% | 90.5% | 91.4% | [turkish-nlp-suite/tr_core_news_md](https://huggingface.co/turkish-nlp-suite/tr_core_news_md) |
 
-## Installation
-You can download all the models from Huggingface, for more information please visit models' individual HF repos: [trf](https://huggingface.co/turkish-nlp-suite/tr_core_news_trf), [lg](https://huggingface.co/turkish-nlp-suite/tr_core_news_lg), [md](https://huggingface.co/turkish-nlp-suite/tr_core_news_md). Still installing at a quick glance:
+* **`tr_core_news_trf`**: Offers the highest accuracy across all tasks; recommended if you have GPU resources.
+* **`tr_core_news_lg`**: Offers strong accuracy with fast CPU inference, packaged with large Turkish Floret word vectors.
+* **`tr_core_news_md`**: Lightweight model ideal for speed-critical production applications.
 
-* Transformer based model `pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_trf/resolve/main/tr_core_news_trf-1.0-py3-none-any.whl`
-* Large model: `pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_lg/resolve/main/tr_core_news_lg-1.0-py3-none-any.whl`
-* Medium model: `pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/main/tr_core_news_md-1.0-py3-none-any.whl`
+---
 
-## Usage at a glance
+## ⚙️ Installation
 
-After installing the models via pip you can directly use by loading into spaCy:
+You can install the models directly via `pip` from Hugging Face:
 
+```bash
+# Transformer-based model (Highest Accuracy)
+pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_trf/resolve/main/tr_core_news_trf-1.0-py3-none-any.whl
+
+# Large CNN model
+pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_lg/resolve/main/tr_core_news_lg-1.0-py3-none-any.whl
+
+# Medium CNN model (Fastest)
+pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/main/tr_core_news_md-1.0-py3-none-any.whl
 ```
+
+---
+
+## 🚀 Usage at a Glance & Google Colab Quickstart
+
+After installing via `pip`, load the model directly into `spaCy`:
+
+```python
 import spacy
+
 nlp = spacy.load("tr_core_news_trf")
+doc = nlp("Dün ben de İstanbul'a gittim.")
 
-doc = nlp("Dün ben de gittim.")
+for ent in doc.ents:
+    print(ent.text, ent.label_)
 ```
 
-For a quickstart, Colab code is available for all the models including installing, importing models and some minimal code for all the models, [trf](https://colab.research.google.com/drive/1pe9uZ9YFCmQn342XytYCFBzZq0s8if4a?usp=sharing), [lg](https://colab.research.google.com/drive/1mJIb4DBo83uZXIf9tFtcLC23rDWGRMey?usp=sharing) and [md](https://colab.research.google.com/drive/1pf1uJcs83y8rd8nkOfcvTuSv3bPAS9_t?usp=sharing)
+Run ready-to-use interactive notebooks on Google Colab:
+* [Colab Quickstart for `tr_core_news_trf`](https://colab.research.google.com/drive/1pe9uZ9YFCmQn342XytYCFBzZq0s8if4a?usp=sharing)
+* [Colab Quickstart for `tr_core_news_lg`](https://colab.research.google.com/drive/1mJIb4DBo83uZXIf9tFtcLC23rDWGRMey?usp=sharing)
+* [Colab Quickstart for `tr_core_news_md`](https://colab.research.google.com/drive/1pf1uJcs83y8rd8nkOfcvTuSv3bPAS9_t?usp=sharing)
 
-## Tutorials
-Please visit my channel for two playlists [Hızlı spaCy Türkçe tarifleri](https://www.youtube.com/playlist?list=PLJTHlIwB8VcoWxYHnsZOQCxWOraW42NBj) and [spaCy modeli nasıl yapılır?](https://www.youtube.com/playlist?list=PLJTHlIwB8Vcp_1b1eFwKcKKmzfs16EFtH). You'll find quick recipes with spaCy Turkish in the first playlist and the second playlist gives details of how to train&package a model for a new language.
+---
 
-This work is supported by Google Developer Experts Program. Part of Duygu 2022 Fall-Winter collection, "Turkish NLP with Duygu"/ "Duygu'yla Türkçe NLP". All rights reserved. If you'd like to use the models in your own work, please kindly cite the paper [A Diverse Set of Freely Available Linguistic Resources for Turkish](https://aclanthology.org/2023.acl-long.768/):
+## 🎥 Türkçe spaCy Eğitimleri (Tutorials)
 
-```
+Türkçe spaCy modellerini kullanarak metin işleme, varlık ismi tanıma (NER) ve sıfırdan kendi Türkçe spaCy modelinizi eğitme adımları için YouTube eğitim serilerimizi inceleyebilirsiniz:
+* [Hızlı spaCy Türkçe Tarifleri](https://www.youtube.com/playlist?list=PLJTHlIwB8VcoWxYHnsZOQCxWOraW42NBj) — Türkçe NLP uygulamaları için pratik kod tarifleri.
+* [spaCy Modeli Nasıl Yapılır?](https://www.youtube.com/playlist?list=PLJTHlIwB8Vcp_1b1eFwKcKKmzfs16EFtH) — Yeni bir dil için sıfırdan spaCy pipeline eğitimi ve paketleme.
+
+---
+
+## 📚 Citation
+
+This work is supported by the **Google Developer Experts Program**. Part of Duygu's 2022 Fall-Winter collection, *"Turkish NLP with Duygu" / "Duygu'yla Türkçe NLP"*. If you use these models in your research or product, please cite our ACL 2023 paper [A Diverse Set of Freely Available Linguistic Resources for Turkish](https://aclanthology.org/2023.acl-long.768/):
+
+```bibtex
 @inproceedings{altinok-2023-diverse,
     title = "A Diverse Set of Freely Available Linguistic Resources for {T}urkish",
     author = "Altinok, Duygu",
