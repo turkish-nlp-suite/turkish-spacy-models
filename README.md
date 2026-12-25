@@ -69,6 +69,11 @@ Türkçe spaCy modellerini kullanarak metin işleme, varlık ismi tanıma (NER) 
 * [Hızlı spaCy Türkçe Tarifleri](https://www.youtube.com/playlist?list=PLJTHlIwB8VcoWxYHnsZOQCxWOraW42NBj) — Türkçe NLP uygulamaları için pratik kod tarifleri.
 * [spaCy Modeli Nasıl Yapılır?](https://www.youtube.com/playlist?list=PLJTHlIwB8Vcp_1b1eFwKcKKmzfs16EFtH) — Yeni bir dil için sıfırdan spaCy pipeline eğitimi ve paketleme.
 
+## 📝 Blog Tutorials & Deep Dives
+
+- **[Introducing spaCy Turkish Models: A Friendly Hello, Then Straight into the Tags](https://turkish-nlp-suite.github.io/2025/09/15/introducing-spacy-tr/)** — Overview of the Turkish spaCy pipelines and tagset.
+- **[Turkish Morphology: No NER, No Parsing, No Problem](https://turkish-nlp-suite.github.io/2025/09/21/spacy-morpho/)** — Quantifying and analyzing Turkish morphological features in news text.
+- **[Exploring Turkish Syntax in Fairy Tales: A Linguistic Journey with spaCy Turkish](https://turkish-nlp-suite.github.io/2025/09/28/spacy-syntax/)** — Dependency parsing and syntactic analysis on Turkish fairy tales.
 ---
 
 ## 📚 Citation
